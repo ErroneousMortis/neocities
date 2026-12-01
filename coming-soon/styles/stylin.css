@@ -152,6 +152,17 @@ a#webma {
 	font-size: 0.5em;
 }
 
+.smallcaps {
+	font-size: 0.95em;
+	text-transform: uppercase;
+	padding-top: 3px;
+	letter-spacing: -1px;
+}
+
+.guestbook-button {
+	padding-top: 10px;
+}
+
 footer#landing-foot {
 	max-width: 800px;
 }
