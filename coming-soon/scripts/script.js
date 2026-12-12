@@ -1,5 +1,17 @@
 "use strict";
 
+const modes = ["light","dark"];
+const fontOverrides = ["default","helvetica","arial","verdana","comic sans"];
+
+let currentMode = modes[0];
+let currentFont = fontOverrides[0];
+let gifsAnimated = true;
+
+console.log("mode is: " + currentMode);
+console.log("current font is: " + currentFont);
+
+//albums page
+
 const favAlbums = [
   {
       "name": "Initiation",
@@ -37,16 +49,111 @@ const favAlbums = [
 	  "artist": "Arctic Monkeys"
   },
   {
+      "name": "Red",
+	  "releaseYear": 1974,
+	  "artist": "King Crimson"
+  },
+  {
+      "name": "Sticky Fingers",
+	  "releaseYear": 1971,
+	  "artist": "The Rolling Stones"
+  },
+  {
+      "name": "Americana",
+	  "releaseYear": 1998,
+	  "artist": "The Offspring"
+  },
+  {
+      "name": "Marquee Moon",
+	  "releaseYear": 1977,
+	  "artist": "Television"
+  },
+  {
+      "name": "The Listening",
+	  "releaseYear": 2009,
+	  "artist": "Lights"
+  },
+  {
+      "name": "Germ Free Adolescents",
+	  "releaseYear": 1978,
+	  "artist": "X-Ray Spex"
+  },
+  {
       "name": "Age of the Exhibitionist",
 	  "releaseYear": 2026,
 	  "artist": "Rebecca Black"
+  },
+  {
+      "name": "For Your Pleasure",
+	  "releaseYear": 1973,
+	  "artist": "Roxy Music"
+  },
+  {
+      "name": "Roxy and Elsewhere",
+	  "releaseYear": 1973,
+	  "artist": "Frank Zappa & the Mothers"
+  },
+  {
+      "name": "One Size Fits All",
+	  "releaseYear": 1975,
+	  "artist": "Frank Zappa & the Mothers"
+  },
+  {
+      "name": "Chunga's Revenge",
+	  "releaseYear": 1970,
+	  "artist": "Frank Zappa & the Mothers"
+  },
+  {
+      "name": "The Grand Wazoo",
+	  "releaseYear": 1972,
+	  "artist": "Frank Zappa & the Mothers"
+  },
+  {
+      "name": "Roxy Music",
+	  "releaseYear": 1972,
+	  "artist": "Roxy Music"
+  },
+  {
+      "name": "I Love My Computer",
+	  "releaseYear": 2025,
+	  "artist": "Ninajirachi"
+  },
+  {
+      "name": "Never Turn Your Back on a Friend",
+	  "releaseYear": 1973,
+	  "artist": "Budgie"
+  },
+  {
+      "name": "Imaginal Disk",
+	  "releaseYear": 2024,
+	  "artist": "Magdalena Bay"
+  },
+  {
+      "name": "Mercurial World",
+	  "releaseYear": 2021,
+	  "artist": "Magdalena Bay"
+  },
+  {
+      "name": "Mother",
+	  "releaseYear": 1989,
+	  "artist": "Various Artists"
+  },
+  {
+      "name": "Super Ghostbusters",
+	  "releaseYear": 2018,
+	  "artist": "Vargskelethor"
+  },
+  {
+      "name": "Faster Than Sex",
+	  "releaseYear": 2026,
+	  "artist": "Vargskelethor"
   },
   {
       "name": "We're Only in It for the Money",
 	  "releaseYear": 1968,
 	  "artist": "The Mothers of Invention"
   }
-]
+];
 
 function byNewestFirst( a, b ) {
   if ( a.releaseYear > b.releaseYear ){
@@ -61,60 +168,20 @@ function byNewestFirst( a, b ) {
 window.onload=function() {
   const el = document.getElementById("album-zone");
   console.log(el);
-  for (let i = 0; i < favAlbums.length; i++) {
-    let div = document.createElement("div");
-	el.append(div);
-	let h3 = document.createElement("h3");
-    div.append(h3);
-    h3.append(favAlbums[i].name + " (" + favAlbums[i].releaseYear + ")");
-	let h4 = document.createElement("h4");
-    div.append(h4);
-    h4.append(favAlbums[i].artist);
+  
+  if(el !== null) {
+	for (let i = 0; i < favAlbums.length; i++) {
+      let div = document.createElement("div");
+	  el.append(div);
+	  let h3 = document.createElement("h3");
+      div.append(h3);
+      h3.append(favAlbums[i].name + " (" + favAlbums[i].releaseYear + ")");
+	  let h4 = document.createElement("h4");
+      div.append(h4);
+      h4.append(favAlbums[i].artist);
+    }  	  
   }
 }
 
 favAlbums.sort(byNewestFirst);
 console.log(favAlbums);
-
-/*
-
-///this code contains failed experiments that i will keep in this commit for later if needed///
-
-//el.innerHTML = "<p>Hello World</p>";
-
-//// empty array with empty objs ////
-
-let albumsSortedByDate = [];
-//albumsSortedByDate.length = favAlbums.length;
-for (let i = 0; i < favAlbums.length; i++) {
-  let obj = {};
-  albumsSortedByDate.push(obj);
-  albumsSortedByDate[i].name = "";
-  albumsSortedByDate[i].releaseYear = null;
-};
-albumsSortedByDate[0].name = "cock";
-albumsSortedByDate[2].releaseYear = 69;
-
-console.log("empty array sorted by date length: " + albumsSortedByDate.length);
-console.log(albumsSortedByDate);
-//console.log("albumsSortedByDate: " + albumsSortedByDate);
-
-//// non-obj array with the release dates sorted by oldest first ////
-
-let sortedReleaseDates = new Array(favAlbums.length);
-//console.log("empty array length: " + sortedReleaseDates.length);
-
-for (let i = 0; i < sortedReleaseDates.length; i++) {
-  //console.log(favAlbums[i].releaseYear);
-  sortedReleaseDates[i] = favAlbums[i].releaseYear;
-};
-sortedReleaseDates.sort(function(a, b){return a - b})
-console.log(sortedReleaseDates);
-
-//console.log(favAlbums.length);
-//console.log(Object.keys(favAlbums));
-//console.log(favAlbums);
-//console.log(favAlbums[1].releaseYear);
-//console.log(favAlbums.releaseYear);
-
-*/
