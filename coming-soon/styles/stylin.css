@@ -68,6 +68,7 @@ body#sitemap {
 	flex-wrap: wrap;
 	padding-bottom: 20px;
 	align-items: center;
+	transform: rotate(-8deg);
 }
 
 #landing-buttons img {
@@ -159,8 +160,9 @@ a#webma {
 	letter-spacing: -1px;
 }
 
-.guestbook-button {
-	padding-top: 10px;
+.smaller-spaces {
+	padding-top: 3px;
+	letter-spacing: -1px;
 }
 
 footer#landing-foot {
