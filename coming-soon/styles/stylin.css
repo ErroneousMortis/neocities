@@ -68,7 +68,7 @@ body#sitemap {
 	flex-wrap: wrap;
 	padding-bottom: 20px;
 	align-items: center;
-	transform: rotate(-8deg);
+	transform: rotate(-2deg);
 }
 
 #landing-buttons img {
@@ -199,6 +199,7 @@ footer p {
 	top: 17px;
 	right: -75px;
 	padding-bottom: 60px;
+	transform: rotate(-5deg);
 }
 
 #landing-buttons img {
