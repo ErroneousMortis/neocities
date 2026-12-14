@@ -137,6 +137,10 @@ a#webma {
 	font-style: italic;
 }
 
+.emphasis2 {
+	text-decoration: underline;
+}
+
 .red {
 	color: red;
 }

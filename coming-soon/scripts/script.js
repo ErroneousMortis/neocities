@@ -1,5 +1,7 @@
 "use strict";
 
+//accessibility enablers
+
 const modes = ["light","dark"];
 const fontOverrides = ["default","helvetica","arial","verdana","comic sans"];
 
