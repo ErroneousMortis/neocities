@@ -72,7 +72,7 @@ body#sitemap {
 }
 
 #landing-buttons img {
-	padding: 7px;
+	padding: 5px;
 }
 
 #landing-buttons a {
@@ -152,7 +152,7 @@ a#webma {
 }
 
 .red {
-	color: red;
+	color: #e50000;
 }
 
 .green {
@@ -217,8 +217,8 @@ footer p {
 }
 
 #landing-buttons img {
-	padding-bottom: 7px;
-	padding-top: 7px;
+	padding-bottom: 5px;
+	padding-top: 5px;
 	padding-left: 0px;
 	padding-right: 0px;
 }
