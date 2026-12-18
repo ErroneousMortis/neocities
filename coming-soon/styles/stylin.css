@@ -84,6 +84,16 @@ a#webma {
 	order: 1;
 }
 
+#mode-switcher-container {
+
+}
+
+#mode-switcher {
+	font-size: 2em;
+	background-color: #95d9f4;
+	font-weight: bold;
+}
+
 #landing-cw {
 	max-width: 800px;
 	margin: auto;

@@ -5,15 +5,14 @@
 const modes = ["light","dark"];
 const fontOverrides = ["default","helvetica","arial","verdana","comic sans"];
 
-let currentMode = modes[0];
+let currentMode = "light";
+let modeIndicator = "☼";
 let currentFont = fontOverrides[0];
 let gifsAnimated = true;
 
-console.log("mode is: " + currentMode);
 console.log("current font is: " + currentFont);
 
-//albums page
-
+//albums list
 const favAlbums = [
   {
       "name": "Initiation",
@@ -44,6 +43,41 @@ const favAlbums = [
       "name": "Big Ideas",
 	  "releaseYear": 2024,
 	  "artist": "Remi Wolf"
+  },
+  {
+      "name": "Another Light",
+	  "releaseYear": 2017,
+	  "artist": "Red Vox"
+  },
+  {
+      "name": "「Ｐａｎｔｙ＆Ｓｔｏｃｋｉｎｇ　ｗｉｔｈ　Ｇａｒｔｅｒｂｅｌｔ」Ｔｈｅ　Ｏｒｉｇｉｎａｌ　Ｓｏｕｎｄｔｒａｃｋ",
+	  "releaseYear": 2010,
+	  "artist": "Various Artists"
+  },
+  {
+      "name": "The Velvet Underground & Nico",
+	  "releaseYear": 1967,
+	  "artist": "The Velvet Underground & Nico"
+  },
+  {
+      "name": "Hallowed Ground",
+	  "releaseYear": 1984,
+	  "artist": "Violent Femmes"
+  },
+  {
+      "name": "Violent Femmes",
+	  "releaseYear": 1983,
+	  "artist": "Violent Femmes"
+  },
+  {
+      "name": "FROOT",
+	  "releaseYear": 2015,
+	  "artist": "MARINA"
+  },
+  {
+      "name": "Transformer",
+	  "releaseYear": 1972,
+	  "artist": "Lou Reed"
   },
   {
       "name": "Whatever People Say I Am, That's What I'm Not",
@@ -151,6 +185,16 @@ const favAlbums = [
 	  "artist": "Vargskelethor"
   },
   {
+      "name": "Absolutely Free",
+	  "releaseYear": 1967,
+	  "artist": "The Mothers of Invention"
+  },
+  {
+      "name": "Cross",
+	  "releaseYear": 2007,
+	  "artist": "Justice"
+  },
+  {
       "name": "We're Only in It for the Money",
 	  "releaseYear": 1968,
 	  "artist": "The Mothers of Invention"
@@ -168,10 +212,37 @@ function byNewestFirst( a, b ) {
 }
 
 window.onload=function() {
+  //mode toggle
+  const tl = document.getElementById("mode-switcher");
+  
+  if(tl !== null) {
+	console.log(tl);
+	console.log("mode is: " + currentMode);
+    tl.append(modeIndicator);
+    tl.addEventListener("click", function (e) {
+      console.log(this.className); // logs the className of myElement
+      console.log(e.currentTarget === this); // logs `true`
+	  toggleMode();
+    });
+	
+	  function toggleMode() {
+        if (currentMode === "light") {
+          currentMode = "dark";
+	      modeIndicator = "☾";
+	      console.log("cock");
+        } else {
+          currentMode = "light";
+	      modeIndicator = "☼";
+        }
+        tl.replaceChildren(modeIndicator);
+      }
+  }  
+  
+  //albums
   const el = document.getElementById("album-zone");
-  console.log(el);
   
   if(el !== null) {
+	console.log(el);
 	for (let i = 0; i < favAlbums.length; i++) {
       let div = document.createElement("div");
 	  el.append(div);
