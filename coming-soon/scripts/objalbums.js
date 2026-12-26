@@ -183,6 +183,26 @@ const favAlbums = [
 	  "artist": "Justice"
   },
   {
+      "name": "Eusexua",
+	  "releaseYear": 2025,
+	  "artist": "FKA Twigs"
+  },
+  {
+      "name": "Magdalene",
+	  "releaseYear": 2019,
+	  "artist": "FKA Twigs"
+  },
+  {
+      "name": "Princess of Power",
+	  "releaseYear": 2025,
+	  "artist": "MARINA"
+  },
+  {
+      "name": "It Is What It Is",
+	  "releaseYear": 2020,
+	  "artist": "Thundercat"
+  },
+  {
       "name": "We're Only in It for the Money",
 	  "releaseYear": 1968,
 	  "artist": "The Mothers of Invention"
