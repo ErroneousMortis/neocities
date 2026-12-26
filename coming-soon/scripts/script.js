@@ -6,32 +6,9 @@ const modes = ["light","dark"];
 const fontKeys = ["default","tahoma","arial","verdana","comic sans"];
 const fontOverrides = ["", "tahoma", "arial", "verdana", "comic sans ms"];
 
-/* const fontOverrides = [
-  {
-	"key": "default",
-	"styling": ""
-  },
-  {
-	"key": "helvetica",
-	"styling": "helvetica, sans-serif;"
-  },
-  {
-	"key": "arial",
-	"styling": "arial, sans-serif;"
-  },
-  {
-	"key": "verdana",
-	"styling": "verdana, sans-serif;"
-  },
-  {
-	"key": "comic sans",
-	"styling": "comic sans ms, cursive;"
-  }
-]; */
-
 let currentMode = "light";
 let modeIndicator = "☼";
-let currentFont = fontOverrides[0];
+let currentFont = "default";
 let gifsAnimated = true;
 
 console.log("current font is: " + currentFont);
@@ -39,6 +16,8 @@ console.log("current font is: " + currentFont);
 window.onload=function() {
   const body = document.body;
   console.log(body);
+  const footer = document.querySelector("footer");
+  console.log(footer);
   
   ////
   //mode toggle
@@ -81,6 +60,7 @@ window.onload=function() {
 	  currentFont = this.value;
 	  console.log("styling: " + fontOverrides[fontKeys.indexOf(currentFont)]);
 	  body.style.fontFamily = fontOverrides[fontKeys.indexOf(currentFont)];
+	  footer.style.fontFamily = fontOverrides[fontKeys.indexOf(currentFont)];
 	  console.log("sweetch to: " + currentFont);
 	}
 	fl.onchange = updateFont
