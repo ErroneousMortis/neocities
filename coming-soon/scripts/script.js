@@ -66,15 +66,32 @@ window.onload=function() {
 	fl.onchange = updateFont
   }
   ////
+  //gif animation toggle
+  const cl = document.getElementById("gif-checkbox");
+  
+  if(cl !== null) {
+	console.log("gifs can be toggled on/off");
+	function updateGifs() {
+		gifsAnimated = !gifsAnimated;
+		console.log("gifs are animated?: " + gifsAnimated);
+		if(gifsAnimated === true) {
+			cl.value = "on";
+		} else {
+			cl.value = "off";
+		}
+	}
+	cl.onchange = updateGifs
+  }
+  ////
   //albums
   const el = document.getElementById("album-zone");
   
   if(el !== null) {
-	function byNewestFirst( a, b ) {
-      if ( a.releaseYear > b.releaseYear ){
+	function byNewestFirst(a, b) {
+      if (a.releaseYear > b.releaseYear) {
         return -1;
       }
-      if ( a.releaseYear < b.releaseYear ){
+      if (a.releaseYear < b.releaseYear) {
         return 1;
       }
       return 0;
