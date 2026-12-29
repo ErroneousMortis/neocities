@@ -203,6 +203,16 @@ const favAlbums = [
 	  "artist": "Thundercat"
   },
   {
+      "name": "The Low Spark of High Heeled Boys",
+	  "releaseYear": 1971,
+	  "artist": "Traffic"
+  },
+  {
+      "name": "Discovery",
+	  "releaseYear": 1979,
+	  "artist": "Electric Light Orchestra"
+  },
+  {
       "name": "We're Only in It for the Money",
 	  "releaseYear": 1968,
 	  "artist": "The Mothers of Invention"

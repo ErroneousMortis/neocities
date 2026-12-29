@@ -3,12 +3,14 @@
 //accessibility enablers
 
 const modes = ["light","dark"];
-const fontKeys = ["default","tahoma","arial","verdana","comic sans"];
-const fontOverrides = ["", "tahoma", "arial", "verdana", "comic sans ms"];
+const fontKeys = ["default", "opendyslexic", "tahoma", "arial", "verdana", "comic sans"];
+const fontOverrides = ["", "opendyslexic", "tahoma", "arial", "verdana", "comic sans ms"];
 
 let currentMode = "light";
 let modeIndicator = "☼";
 let currentFont = "default";
+let fontSizeMultiplier = 1;
+let fontSpacingMultiplier = 1;
 let gifsAnimated = true;
 
 console.log("current font is: " + currentFont);
@@ -70,6 +72,14 @@ window.onload=function() {
   const cl = document.getElementById("gif-checkbox");
   
   if(cl !== null) {
+	if(gifsAnimated === true) {
+		cl.checked = true;
+		console.log("checked");
+	} else {
+		cl.checked = false;
+		console.log("unchecked");
+	}
+	
 	console.log("gifs can be toggled on/off");
 	function updateGifs() {
 		gifsAnimated = !gifsAnimated;

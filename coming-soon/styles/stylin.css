@@ -19,8 +19,87 @@ video {
 	max-width: 100%;
 }
 
+@font-face {
+	font-family: "Times New Roman";
+	src:
+		local("Times New Roman");
+	size-adjust: 100%;
+}
+
+@font-face {
+	font-family: "OpenDyslexic";
+	font-weight: normal;
+    font-style: normal;
+	src:
+ 		local("OpenDyslexic Regular"),
+		url("../fonts/OpenDyslexic-Regular.woff2") format("woff2"),
+		url("../fonts/OpenDyslexic-Regular.woff") format("woff");
+	font-size-adjust: 0.45;
+}
+
+@font-face {
+	font-family: "OpenDyslexic";
+	font-weight: bold;
+    font-style: normal;
+	src:
+ 		local("OpenDyslexic Bold"),
+		url("../fonts/OpenDyslexic-Bold.woff2") format("woff2"),
+		url("../fonts/OpenDyslexic-Bold.woff") format("woff");
+	font-size-adjust: 0.45;
+}
+
+@font-face {
+	font-family: "OpenDyslexic";
+	font-weight: normal;
+    font-style: italic;
+	src:
+ 		local("OpenDyslexic Italic"),
+		url("../fonts/OpenDyslexic-Italic.woff2") format("woff2"),
+		url("../fonts/OpenDyslexic-Italic.woff") format("woff");
+	font-size-adjust: 0.45;
+}
+
+@font-face {
+	font-family: "OpenDyslexic";
+	font-weight: bold;
+    font-style: italic;
+	src:
+ 		local("OpenDyslexic Bold-Italic"),
+		url("../fonts/OpenDyslexic-Bold-Italic.woff2") format("woff2"),
+		url("../fonts/OpenDyslexic-Bold-Italic.woff") format("woff");
+	font-size-adjust: 0.45;
+}
+
+@font-face {
+	font-family: "Tahoma";
+	src:
+		local("Tahoma");
+	size-adjust: 95%;
+}
+
+@font-face {
+	font-family: "Arial";
+	src:
+		local("Arial");
+	size-adjust: 95%;
+}
+
+@font-face {
+	font-family: "Verdana";
+	src:
+		local("Verdana");
+	size-adjust: 90%;
+}
+
+@font-face {
+	font-family: "Comic Sans MS";
+	src:
+		local("Comic Sans MS");
+	size-adjust: 90%;
+}
+
 body, footer {
-	font-family: "times new roman", times, serif;
+	font-family: "Times New Roman", Times, serif;
 }
 
 body {
