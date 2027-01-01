@@ -222,6 +222,10 @@ a#webma {
 	text-align: right;
 }
 
+.left-aligned {
+	text-align: left;
+}
+
 .emphasis {
 	font-style: italic;
 }

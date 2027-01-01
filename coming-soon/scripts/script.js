@@ -3,14 +3,16 @@
 //accessibility enablers
 
 const modes = ["light","dark"];
-const fontKeys = ["default", "opendyslexic", "tahoma", "arial", "verdana", "comic sans"];
-const fontOverrides = ["", "opendyslexic", "tahoma", "arial", "verdana", "comic sans ms"];
+const fontKeys = ["default", "tahoma", "arial", "verdana", "comic sans", "opendyslexic"];
+const fontOverrides = ["", "tahoma", "arial", "verdana", "comic sans ms" ,"opendyslexic"];
+
+let pageFontSizes;
 
 let currentMode = "light";
 let modeIndicator = "☼";
 let currentFont = "default";
 let fontSizeMultiplier = 1;
-let fontSpacingMultiplier = 1;
+let letterSpacingMultiplier = 1;
 let gifsAnimated = true;
 
 console.log("current font is: " + currentFont);
@@ -20,6 +22,18 @@ window.onload=function() {
   console.log(body);
   const footer = document.querySelector("footer");
   console.log(footer);
+  
+  ////
+  //font sizes
+  (function() {
+    let fontSizes = new Set();
+    document.querySelectorAll("*").forEach(function(node) {
+      fontSizes.add(window.getComputedStyle(node).getPropertyValue("font-size"));
+    });
+    pageFontSizes = Array.from(fontSizes).sort(function(a, b) {return parseFloat(a) - parseFloat(b);});
+	console.log(pageFontSizes);
+  })();
+  
   
   ////
   //mode toggle
@@ -67,6 +81,43 @@ window.onload=function() {
 	}
 	fl.onchange = updateFont
   }
+  ////
+  //font size slider & letter spacing slider
+  const fsl = document.getElementById("font-size-sl");
+  const fslnum = document.getElementById("font-size-sl-num");
+  const lsl = document.getElementById("letter-spacing-sl");
+  const lslnum = document.getElementById("letter-spacing-sl-num");
+  if(fsl && lsl !== null) {
+	console.log(fsl);
+	console.log(lsl);
+	console.log(fslnum);
+	console.log(lslnum);
+	fsl.value = fontSizeMultiplier;
+	fslnum.textContent = fontSizeMultiplier;
+	lsl.value = letterSpacingMultiplier; 
+	lslnum.textContent = letterSpacingMultiplier;
+	
+	function updateSlider() {
+      switch (this) {
+	    case fsl:
+		  fontSizeMultiplier = fsl.value;
+		  fslnum.textContent = fontSizeMultiplier;
+		  //body.style.fontSize = ;
+	      //footer.style.fontSize = ;
+		  break;
+	    case lsl:
+		  letterSpacingMultiplier = lsl.value;
+		  lslnum.textContent = letterSpacingMultiplier;
+		  break;
+	  }
+    }
+	fsl.onchange = updateSlider;
+	lsl.onchange = updateSlider;
+  }
+
+
+  
+  
   ////
   //gif animation toggle
   const cl = document.getElementById("gif-checkbox");
